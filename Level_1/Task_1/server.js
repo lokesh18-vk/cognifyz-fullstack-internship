@@ -74,6 +74,11 @@ app.use((req, res) => {
     res.status(404).send('Page not found.');
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, error => {
+    if (error) {
+        console.error(`Could not start the server on port ${PORT}: ${error.message}`);
+        process.exit(1);
+    }
+
     console.log(`Server is running at http://localhost:${PORT}`);
 });

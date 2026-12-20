@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Students</title>
+    <%- include('partials/styles') %>
+</head>
+<body>
+
+    <div class="container wide">
+
+        <div class="header">
+            <h1>Registered Students</h1>
+            <p>Total registrations: <%= students.length %></p>
+        </div>
+
+        <% if (registered) { %>
+            <div class="success-box">Registration successful! The student has been added.</div>
+        <% } %>
+
+        <% if (students.length === 0) { %>
+
+            <p class="empty-message">No students have registered yet.</p>
+
+        <% } else { %>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Interests</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% students.forEach(student => { %>
+                            <tr>
+                                <td><%= student.id %></td>
+                                <td><%= student.name %></td>
+                                <td><%= student.email %></td>
+                                <td><%= student.phone %></td>
+                                <td><%= student.department %></td>
+                                <td><%= student.year %></td>
+                                <td><%= student.interests.join(', ') %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+
+        <% } %>
+
+        <div class="link-row">
+            <a href="/">Register another student</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

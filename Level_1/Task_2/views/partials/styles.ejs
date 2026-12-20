@@ -1,0 +1,227 @@
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+ 
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f4f9;
+        color: #333333;
+        padding: 30px 15px;
+    }
+ 
+    .container {
+        background: #ffffff;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    }
+ 
+    .container.wide {
+        max-width: 900px;
+    }
+ 
+    .header {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+ 
+    .header h1 {
+        color: #243b67;
+        font-size: 27px;
+        margin-bottom: 10px;
+    }
+ 
+    .header p {
+        color: #777777;
+        font-size: 14px;
+    }
+ 
+    .form-group {
+        margin-bottom: 20px;
+    }
+ 
+    label,
+    .group-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+ 
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d5dbe5;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        background: #ffffff;
+    }
+ 
+    textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+ 
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #365a96;
+        box-shadow: 0 0 0 2px rgba(54, 90, 150, 0.12);
+    }
+ 
+    .invalid {
+        border-color: #d64545 !important;
+    }
+ 
+    .option-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+    }
+ 
+    .option-list label {
+        font-weight: normal;
+        margin: 0;
+        cursor: pointer;
+    }
+ 
+    .two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+ 
+    .error {
+        display: block;
+        color: #b42323;
+        font-size: 13px;
+        margin-top: 6px;
+        min-height: 0;
+    }
+ 
+    .counter {
+        display: block;
+        text-align: right;
+        color: #888888;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+ 
+    .terms label {
+        font-weight: normal;
+    }
+ 
+    button,
+    .button {
+        display: block;
+        width: 100%;
+        padding: 13px;
+        background: #243b67;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+ 
+    button:hover,
+    .button:hover {
+        background: #365a96;
+    }
+ 
+    .error-box {
+        background: #fff0f0;
+        border: 1px solid #f2baba;
+        color: #a12626;
+        padding: 14px;
+        border-radius: 7px;
+        margin-bottom: 20px;
+    }
+ 
+    .success-box {
+        background: #eaf8ef;
+        border: 1px solid #b7e4c7;
+        color: #176b35;
+        padding: 14px;
+        border-radius: 7px;
+        margin-bottom: 20px;
+    }
+ 
+    .link-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 18px;
+        font-size: 14px;
+    }
+ 
+    .link-row a {
+        color: #243b67;
+        font-weight: 600;
+        text-decoration: none;
+    }
+ 
+    .link-row a:hover {
+        text-decoration: underline;
+    }
+ 
+    .table-wrapper {
+        overflow-x: auto;
+    }
+ 
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+ 
+    th,
+    td {
+        padding: 11px 12px;
+        text-align: left;
+        border-bottom: 1px solid #e5e9f0;
+        vertical-align: top;
+    }
+ 
+    th {
+        background: #f1f4f9;
+        color: #243b67;
+    }
+ 
+    .empty-message {
+        text-align: center;
+        color: #777777;
+        padding: 30px 0;
+    }
+ 
+    @media (max-width: 520px) {
+        .container {
+            padding: 25px 18px;
+        }
+ 
+        .two-columns {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+ 
+        .header h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+ 
