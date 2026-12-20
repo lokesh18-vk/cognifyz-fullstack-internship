@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    color: #243b67;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #777777;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dbe5;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: #ffffff;
+}
+
+input:focus,
+select:focus {
+    border-color: #365a96;
+    box-shadow: 0 0 0 2px rgba(54, 90, 150, 0.12);
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #243b67;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #365a96;
+}
+
+.error-box {
+    background: #fff0f0;
+    border: 1px solid #f2baba;
+    color: #a12626;
+    padding: 15px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.error-box ul {
+    padding-left: 20px;
+    margin-top: 8px;
+}
+
+.error-box li {
+    margin-bottom: 5px;
+}
+
+.success-box {
+    background: #eaf8ef;
+    border: 1px solid #b7e4c7;
+    color: #176b35;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.success-box h2 {
+    margin-bottom: 10px;
+}
+
+.student-details {
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.back-button {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #243b67;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-button:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}

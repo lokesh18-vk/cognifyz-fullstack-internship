@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Student Registration</h1>
+            <p>Enter your details to complete registration.</p>
+        </div>
+
+        <% if (errors.length > 0) { %>
+            <div class="error-box">
+                <strong>Please correct the following errors:</strong>
+                <ul>
+                    <% errors.forEach(error => { %>
+                        <li><%= error %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        <% } %>
+
+        <% if (success) { %>
+
+            <div class="success-box">
+                <h2>Registration Successful!</h2>
+                <p>Welcome, <%= student.name %>.</p>
+
+                <div class="student-details">
+                    <p><strong>Name:</strong> <%= student.name %></p>
+                    <p><strong>Email:</strong> <%= student.email %></p>
+                    <p><strong>Phone:</strong> <%= student.phone %></p>
+                    <p><strong>Department:</strong> <%= student.department %></p>
+                </div>
+            </div>
+
+            <a href="/" class="back-button">Register Another Student</a>
+
+        <% } else { %>
+
+            <form action="/register" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        minlength="3"
+                        maxlength="50"
+                        value="<%= student.name || '' %>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        value="<%= student.email || '' %>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter 10-digit mobile number"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        value="<%= student.phone || '' %>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" name="department" required>
+                        <option value="">Select Department</option>
+                        <% departments.forEach(department => { %>
+                            <option value="<%= department %>" <%= student.department === department ? 'selected' : '' %>>
+                                <%= department %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <button type="submit">Register Now</button>
+
+            </form>
+
+        <% } %>
+
+    </div>
+
+</body>
+</html>
