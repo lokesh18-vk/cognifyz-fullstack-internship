@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', { title: 'Student Portal' }) %>
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <header class="hero" id="home">
+        <div class="container position-relative">
+            <div class="row align-items-center gy-5">
+
+                <div class="col-lg-6 hero-copy">
+                    <span class="hero-badge">Admissions open</span>
+                    <h1 class="hero-title">Your campus journey starts <span class="highlight">right here.</span></h1>
+                    <p class="hero-lead">
+                        Pick a department, tell us what you love, and register in under two minutes.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#register" class="btn btn-brand btn-lg px-4">Register now</a>
+                        <a href="#departments" class="btn btn-ghost btn-lg px-4">Explore departments</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="hero-art">
+                        <svg class="hero-svg" viewBox="0 0 420 360" role="img" aria-label="A stack of books with a graduation cap and a pencil">
+                            <ellipse cx="205" cy="326" rx="150" ry="13" fill="#e6dbc3"/>
+
+                            <rect x="60" y="256" width="290" height="58" rx="7" fill="#1b2f5c"/>
+                            <rect x="88" y="256" width="14" height="58" fill="#ffb347"/>
+                            <rect x="306" y="256" width="14" height="58" fill="#ffb347"/>
+                            <rect x="120" y="278" width="150" height="8" rx="4" fill="#3b5593"/>
+
+                            <rect x="82" y="206" width="250" height="50" rx="7" fill="#2ec4b6"/>
+                            <rect x="108" y="206" width="12" height="50" fill="#1b2f5c"/>
+                            <rect x="136" y="226" width="130" height="8" rx="4" fill="#7fe0d6"/>
+
+                            <rect x="100" y="160" width="215" height="46" rx="7" fill="#ffb347"/>
+                            <rect x="124" y="160" width="12" height="46" fill="#1b2f5c"/>
+                            <rect x="152" y="180" width="100" height="8" rx="4" fill="#ffd28a"/>
+
+                            <path d="M142 118 L142 150 Q208 176 274 150 L274 118 L208 142 Z" fill="#1b2f5c"/>
+                            <polygon points="208,50 340,98 208,146 76,98" fill="#101d3b"/>
+                            <polygon points="208,50 340,98 208,146 76,98" fill="none" stroke="#3b5593" stroke-width="2"/>
+                            <circle cx="208" cy="98" r="6" fill="#ffb347"/>
+                            <path d="M208 98 L322 108 L322 148" fill="none" stroke="#ffb347" stroke-width="4" stroke-linecap="round"/>
+                            <rect x="316" y="146" width="12" height="22" rx="4" fill="#ffb347"/>
+
+                            <g transform="rotate(16 368 250)">
+                                <rect x="360" y="150" width="16" height="112" fill="#ffd166"/>
+                                <rect x="360" y="150" width="5" height="112" fill="#f2b84b"/>
+                                <rect x="360" y="138" width="16" height="12" rx="3" fill="#ff8fa3"/>
+                                <polygon points="360,262 376,262 368,286" fill="#f4d9b0"/>
+                                <polygon points="364,277 372,277 368,286" fill="#2b2b2b"/>
+                            </g>
+
+                            <g stroke="#ffb347" stroke-width="3" stroke-linecap="round">
+                                <path d="M40 90 v16 M32 98 h16"/>
+                                <path d="M380 40 v14 M373 47 h14"/>
+                                <path d="M30 210 v12 M24 216 h12"/>
+                            </g>
+                        </svg>
+
+                        <div class="sticky-note">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="live-dot"></span>
+                                <span class="small fw-bold text-uppercase">Registrations are live</span>
+                            </div>
+                            <p class="note-number" data-count="<%= totalStudents %>">0</p>
+                            <p class="mb-0 note-label">students registered so far</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-strip">
+        <div class="container">
+            <div class="row text-center gy-4">
+                <div class="col-6 col-md-3">
+                    <p class="stat-number" data-count="<%= departments.length %>">0</p>
+                    <p class="stat-label">Departments</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <p class="stat-number" data-count="<%= years.length %>">0</p>
+                    <p class="stat-label">Years of study</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <p class="stat-number" data-count="<%= interests.length %>">0</p>
+                    <p class="stat-label">Interest areas</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <p class="stat-number" data-count="2">0</p>
+                    <p class="stat-label">Minutes to register</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="departments">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="eyebrow">Departments</span>
+                <h2>Find the place that fits you</h2>
+                <p>Three departments, one simple registration form.</p>
+            </div>
+
+            <div class="row g-4">
+                <% departments.forEach((department, index) => { %>
+                    <div class="col-md-6 col-lg-4 reveal" style="--delay: <%= index * 120 %>ms">
+                        <article class="department-card h-100">
+                            <span class="department-number">0<%= index + 1 %></span>
+                            <h3><%= department.name %></h3>
+                            <p class="department-tagline"><%= department.tagline %></p>
+                            <p class="department-about"><%= department.about %></p>
+                            <a href="#register" class="department-link">Register for this department &rarr;</a>
+                        </article>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-soft" id="how-it-works">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="eyebrow">How it works</span>
+                <h2>Three quick steps</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4 reveal">
+                    <div class="step-card">
+                        <span class="step-index">1</span>
+                        <h3>Fill in your details</h3>
+                        <p>Name, email, phone number and your year of study.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal" style="--delay: 120ms">
+                    <div class="step-card">
+                        <span class="step-index">2</span>
+                        <h3>Choose your path</h3>
+                        <p>Select a department and the areas you want to explore.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal" style="--delay: 240ms">
+                    <div class="step-card">
+                        <span class="step-index">3</span>
+                        <h3>Submit and you are in</h3>
+                        <p>We check everything and add you to the student list instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="register" data-has-errors="<%= Object.keys(errors).length > 0 %>">
+        <div class="container">
+            <div class="row gy-5 gx-lg-5 align-items-start">
+
+                <div class="col-lg-5 reveal">
+                    <span class="eyebrow">Register</span>
+                    <h2 class="mb-3">Ready to join us?</h2>
+                    <p class="text-muted">
+                        Complete the form and you will appear in the student list right away.
+                        Every field is checked in your browser and again on our server.
+                    </p>
+                    <ul class="tick-list">
+                        <li>No account needed</li>
+                        <li>Instant confirmation</li>
+                        <li>Works on any screen size</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-7 reveal" style="--delay: 150ms">
+                    <div class="form-card">
+
+                        <% if (Object.keys(errors).length > 0) { %>
+                            <div class="alert alert-danger" role="alert">
+                                Please correct the highlighted fields and submit again.
+                            </div>
+                        <% } %>
+
+                        <form id="registerForm" action="/register" method="POST" novalidate>
+                            <div class="row g-3">
+
+                                <div class="col-12">
+                                    <label for="name" class="form-label">Full name</label>
+                                    <input type="text" id="name" name="name" class="form-control <%= errors.name ? 'is-invalid' : '' %>"
+                                        placeholder="Enter your full name" value="<%= student.name || '' %>">
+                                    <div class="invalid-feedback d-block" data-error-for="name"><%= errors.name || '' %></div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email address</label>
+                                    <input type="email" id="email" name="email" class="form-control <%= errors.email ? 'is-invalid' : '' %>"
+                                        placeholder="Enter your email" value="<%= student.email || '' %>">
+                                    <div class="invalid-feedback d-block" data-error-for="email"><%= errors.email || '' %></div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Mobile number</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control <%= errors.phone ? 'is-invalid' : '' %>"
+                                        placeholder="10-digit mobile number" maxlength="10" value="<%= student.phone || '' %>">
+                                    <div class="invalid-feedback d-block" data-error-for="phone"><%= errors.phone || '' %></div>
+                                </div>
+
+                                <div class="col-12">
+                                    <span class="form-label d-block">Gender</span>
+                                    <% genders.forEach((gender, index) => { %>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input <%= errors.gender ? 'is-invalid' : '' %>" type="radio"
+                                                name="gender" id="gender<%= index %>" value="<%= gender %>"
+                                                <%= student.gender === gender ? 'checked' : '' %>>
+                                            <label class="form-check-label" for="gender<%= index %>"><%= gender %></label>
+                                        </div>
+                                    <% }); %>
+                                    <div class="invalid-feedback d-block" data-error-for="gender"><%= errors.gender || '' %></div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="department" class="form-label">Department</label>
+                                    <select id="department" name="department" class="form-select <%= errors.department ? 'is-invalid' : '' %>">
+                                        <option value="">Select department</option>
+                                        <% departments.forEach(department => { %>
+                                            <option value="<%= department.name %>" <%= student.department === department.name ? 'selected' : '' %>>
+                                                <%= department.name %>
+                                            </option>
+                                        <% }); %>
+                                    </select>
+                                    <div class="invalid-feedback d-block" data-error-for="department"><%= errors.department || '' %></div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="year" class="form-label">Year of study</label>
+                                    <select id="year" name="year" class="form-select <%= errors.year ? 'is-invalid' : '' %>">
+                                        <option value="">Select year</option>
+                                        <% years.forEach(year => { %>
+                                            <option value="<%= year %>" <%= student.year === year ? 'selected' : '' %>><%= year %></option>
+                                        <% }); %>
+                                    </select>
+                                    <div class="invalid-feedback d-block" data-error-for="year"><%= errors.year || '' %></div>
+                                </div>
+
+                                <div class="col-12">
+                                    <span class="form-label d-block">Areas of interest</span>
+                                    <% interests.forEach((interest, index) => { %>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input <%= errors.interests ? 'is-invalid' : '' %>" type="checkbox"
+                                                name="interests" id="interest<%= index %>" value="<%= interest %>"
+                                                <%= student.interests.includes(interest) ? 'checked' : '' %>>
+                                            <label class="form-check-label" for="interest<%= index %>"><%= interest %></label>
+                                        </div>
+                                    <% }); %>
+                                    <div class="invalid-feedback d-block" data-error-for="interests"><%= errors.interests || '' %></div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="address" class="form-label">Address</label>
+                                    <textarea id="address" name="address" rows="3" maxlength="200"
+                                        class="form-control <%= errors.address ? 'is-invalid' : '' %>"
+                                        placeholder="Enter your address"><%= student.address || '' %></textarea>
+                                    <div class="d-flex justify-content-between">
+                                        <div class="invalid-feedback d-block" data-error-for="address"><%= errors.address || '' %></div>
+                                        <small class="text-muted text-nowrap ms-3" id="addressCount">0 / 200</small>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input <%= errors.agree ? 'is-invalid' : '' %>" type="checkbox"
+                                            name="agree" id="agree" <%= student.agree ? 'checked' : '' %>>
+                                        <label class="form-check-label" for="agree">I confirm that the details above are correct.</label>
+                                    </div>
+                                    <div class="invalid-feedback d-block" data-error-for="agree"><%= errors.agree || '' %></div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-brand btn-lg w-100">Register now</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+    <script src="/js/register.js"></script>
+
+</body>
+</html>

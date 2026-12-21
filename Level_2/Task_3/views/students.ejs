@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head', { title: 'Registered Students' }) %>
+</head>
+<body class="inner-page">
+
+    <%- include('partials/navbar') %>
+
+    <main class="container students-page">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <span class="eyebrow">Student list</span>
+                <h1 class="h2 mb-0">Registered students</h1>
+            </div>
+            <span class="count-pill"><%= students.length %> total</span>
+        </div>
+
+        <% if (registered) { %>
+            <div class="alert alert-success" role="alert">
+                Registration successful! The student has been added.
+            </div>
+        <% } %>
+
+        <div class="form-card p-0 overflow-hidden">
+            <% if (students.length === 0) { %>
+
+                <div class="empty-state">
+                    <p class="mb-3">No students have registered yet.</p>
+                    <a href="/#register" class="btn btn-brand">Register the first student</a>
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 students-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Interests</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% students.forEach(student => { %>
+                                <tr>
+                                    <td><%= student.id %></td>
+                                    <td class="fw-semibold"><%= student.name %></td>
+                                    <td><%= student.email %></td>
+                                    <td><%= student.phone %></td>
+                                    <td><%= student.department %></td>
+                                    <td><%= student.year %></td>
+                                    <td>
+                                        <% student.interests.forEach(interest => { %>
+                                            <span class="badge interest-badge"><%= interest %></span>
+                                        <% }); %>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+
+            <% } %>
+        </div>
+
+        <div class="mt-4">
+            <a href="/#register" class="fw-semibold text-decoration-none">&larr; Register another student</a>
+        </div>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>
