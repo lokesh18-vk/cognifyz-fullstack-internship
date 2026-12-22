@@ -1,0 +1,18 @@
+{
+  "name": "task_5",
+  "version": "1.0.0",
+  "description": "Cognifyz Full Stack Internship - Level 3, Task 5: REST API with CRUD and a fetch based frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

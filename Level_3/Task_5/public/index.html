@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Student Portal</a>
+        <span class="header-note">Student Manager (REST API)</span>
+    </header>
+
+    <main>
+        <div id="message" class="message-slot" aria-live="polite"></div>
+
+        <section class="panel">
+            <h1 id="formTitle">Add a student</h1>
+            <p class="lead">Fill in the details and save. Use Edit or Delete in the list below to change a student.</p>
+
+            <form id="studentForm" novalidate>
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" maxlength="50" autocomplete="off">
+                    <div class="field-error" data-error-for="name"></div>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="off">
+                    <div class="field-error" data-error-for="email"></div>
+                </div>
+                <div class="field">
+                    <label for="phone">Mobile number</label>
+                    <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="off">
+                    <div class="field-error" data-error-for="phone"></div>
+                </div>
+                <div class="field">
+                    <label for="department">Department</label>
+                    <select id="department" name="department">
+                        <option value="">Select a department</option>
+                    </select>
+                    <div class="field-error" data-error-for="department"></div>
+                </div>
+                <div class="button-row">
+                    <button class="btn" type="submit" id="saveBtn">Add student</button>
+                    <button class="btn secondary" type="button" id="cancelBtn" hidden>Cancel edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel list-panel">
+            <h2>Students</h2>
+            <p class="count" id="countText"></p>
+            <div id="listBody"><p class="empty">Loading students...</p></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">Cognifyz Full Stack Internship, Level 3 Task 5</footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
