@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Portal Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Student Portal</a>
+        <div class="user-box" id="userBox" hidden>
+            <span id="userName"></span>
+            <span class="badge" id="userRole"></span>
+            <button type="button" class="btn small" id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="message" class="message-slot" aria-live="polite"></div>
+
+        <!-- Shown when the user is logged out -->
+        <section class="panel auth-panel" id="authView" hidden>
+            <div class="tabs">
+                <button type="button" class="tab active" id="showLogin">Login</button>
+                <button type="button" class="tab" id="showRegister">Register</button>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="email" type="email" autocomplete="username">
+                    <div class="field-error" data-error-for="email"></div>
+                </div>
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password">
+                    <div class="field-error" data-error-for="password"></div>
+                </div>
+                <button class="btn" type="submit">Login</button>
+            </form>
+
+            <form id="registerForm" novalidate hidden>
+                <div class="field">
+                    <label for="registerName">Full name</label>
+                    <input id="registerName" name="name" type="text" maxlength="50" autocomplete="name">
+                    <div class="field-error" data-error-for="name"></div>
+                </div>
+                <div class="field">
+                    <label for="registerEmail">Email</label>
+                    <input id="registerEmail" name="email" type="email" autocomplete="username">
+                    <div class="field-error" data-error-for="email"></div>
+                </div>
+                <div class="field">
+                    <label for="registerPassword">Password</label>
+                    <input id="registerPassword" name="password" type="password" autocomplete="new-password">
+                    <p class="hint">8+ characters with uppercase, lowercase, a number and a symbol.</p>
+                    <div class="field-error" data-error-for="password"></div>
+                </div>
+                <div class="field">
+                    <label for="registerConfirm">Confirm password</label>
+                    <input id="registerConfirm" name="confirmPassword" type="password" autocomplete="new-password">
+                    <div class="field-error" data-error-for="confirmPassword"></div>
+                </div>
+                <button class="btn" type="submit">Create account</button>
+            </form>
+
+            <p class="or-line">or</p>
+            <form class="github-form" action="/api/auth/github" method="get">
+                <button class="btn secondary" type="submit" id="githubBtn">Continue with GitHub</button>
+            </form>
+        </section>
+
+        <!-- Shown after login -->
+        <div id="appView" hidden>
+            <section class="panel">
+                <h1 id="formTitle">Add a student</h1>
+                <p class="lead">Only you and the admin can edit or delete the students you add.</p>
+
+                <form id="studentForm" novalidate>
+                    <div class="field">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" type="text" maxlength="50" autocomplete="off">
+                        <div class="field-error" data-error-for="name"></div>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="off">
+                        <div class="field-error" data-error-for="email"></div>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Mobile number</label>
+                        <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="off">
+                        <div class="field-error" data-error-for="phone"></div>
+                    </div>
+                    <div class="field">
+                        <label for="department">Department</label>
+                        <select id="department" name="department">
+                            <option value="">Select a department</option>
+                        </select>
+                        <div class="field-error" data-error-for="department"></div>
+                    </div>
+                    <div class="button-row">
+                        <button class="btn" type="submit" id="saveBtn">Add student</button>
+                        <button class="btn secondary" type="button" id="cancelBtn" hidden>Cancel edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel list-panel">
+                <h2 id="listTitle">Your students</h2>
+                <p class="count" id="countText"></p>
+                <div id="listBody"><p class="empty">Loading students...</p></div>
+            </section>
+
+            <section class="panel">
+                <h2>GitHub profile lookup</h2>
+                <p class="lead">Search any public GitHub username to see the profile and latest repositories.</p>
+
+                <form id="lookupForm" novalidate>
+                    <div class="field">
+                        <label for="lookupInput">GitHub username</label>
+                        <input id="lookupInput" name="username" type="text" maxlength="39" autocomplete="off">
+                    </div>
+                    <button class="btn" type="submit">Search</button>
+                </form>
+                <div id="lookupResult"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">Cognifyz Full Stack Internship, Level 4 Task 7</footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
